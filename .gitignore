@@ -1,0 +1,8 @@
+node_modules
+.svelte-kit
+.wrangler
+.dev.vars
+.superpowers
+.remember
+.playwright-mcp
+.taste-skill

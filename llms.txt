@@ -1,0 +1,29 @@
+# PayOnUPI
+
+> A self-hosted pay page for Indian rupee payments. The owner connects one of eight payment gateways (Cashfree, Razorpay, PhonePe, PayU, Paytm, Stripe, Easebuzz, Instamojo), shares a page or a signed link, and tracks payments in a private dashboard. Built with SvelteKit on Cloudflare Workers and D1. License: AGPL-3.0.
+
+An order becomes paid only after the server has asked the gateway and the amount matches. Webhooks and return addresses never decide it. Amounts are stored as whole paise. The code has no comments by choice, so read AGENTS.md first: it holds the map, the rules and the traps.
+
+## Start here
+
+- [AGENTS.md](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/AGENTS.md): Map of the code, commands, rules that must hold, common changes
+- [README.md](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/README.md): What it does, gateway keys, setup, settings, go-live list
+
+## Core code
+
+- [container.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/container.ts): Reads the settings and connects every class
+- [payments.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/payments.ts): Life of an order, webhooks, links
+- [ledger.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/ledger.ts): All database access
+- [Checkout.svelte.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/Checkout.svelte.ts): Payment flow in the browser
+
+## Gateways
+
+- [gateway.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/gateways/gateway.ts): Base class every gateway extends
+- [registry.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/gateways/registry.ts): List of gateways and how one is chosen
+- [razorpay.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/src/lib/server/gateways/razorpay.ts): A good example to copy
+- [gateways.test.ts](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/tests/gateways.test.ts): Expected answers of each gateway
+
+## Optional
+
+- [wrangler.toml](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/wrangler.toml): Worker and database configuration
+- [SECURITY.md](https://raw.githubusercontent.com/SilentDemonSD/PayOnUPI-CF/main/SECURITY.md): How to report a problem

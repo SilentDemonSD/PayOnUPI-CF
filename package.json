@@ -1,0 +1,75 @@
+{
+	"name": "payonupi",
+	"version": "2.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "wrangler dev",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"keys": "node -e \"const k=n=>require('crypto').randomBytes(n).toString('base64');console.log(['LINK_SIGNING_KEY='+k(64),'SESSION_KEY='+k(64),'ADMIN_KEY='+k(32)].join('\\n'))\"",
+		"db:migrate": "wrangler d1 migrations apply DB --remote",
+		"db:local": "wrangler d1 migrations apply DB --local",
+		"deploy": "pnpm build && pnpm db:migrate && wrangler deploy"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261129.1",
+		"@fontsource-variable/bricolage-grotesque": "^5.3.0",
+		"@fontsource/instrument-serif": "^5.3.0",
+		"@sveltejs/adapter-cloudflare": "^9.0.1",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"gsap": "^3.15.1",
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.170.0"
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"esbuild",
+			"workerd"
+		]
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"description": "One pay page, any Indian payment gateway. Runs free on Cloudflare Workers.",
+	"license": "AGPL-3.0-only",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SilentDemonSD/PayOnUPI-CF.git"
+	},
+	"cloudflare": {
+		"bindings": {
+			"PAYEE_NAME": {
+				"description": "The name payers see."
+			},
+			"ADMIN_KEY": {
+				"description": "Your admin password. At least 32 characters."
+			},
+			"LINK_SIGNING_KEY": {
+				"description": "64 random bytes in base64. Run `pnpm keys` to make one."
+			},
+			"SESSION_KEY": {
+				"description": "Another 64 random bytes in base64."
+			},
+			"TURNSTILE_SITE_KEY": {
+				"description": "From the Cloudflare dashboard, under Turnstile."
+			},
+			"TURNSTILE_SECRET": {
+				"description": "The secret that belongs to the site key."
+			},
+			"GATEWAY": {
+				"description": "One of `cashfree`, `razorpay`, `phonepe`, `payu`, `paytm`, `stripe`, `easebuzz`, `instamojo`."
+			},
+			"GATEWAY_MODE": {
+				"description": "`sandbox` for tests, `production` for real money."
+			}
+		}
+	}
+}
